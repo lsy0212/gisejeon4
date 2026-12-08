@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>인류 문명과 기술의 역사 - 슬라이드 빈칸·핵심 97문항</title>
+  <style>
+    :root {
+      --bg-primary: #0d1117;
+      --bg-secondary: #161b22;
+      --bg-tertiary: #21262d;
+      --border-color: #30363d;
+      --text-primary: #e6edf3;
+      --text-secondary: #8b949e;
+      --accent-pink: #ff7b9c;
+      --accent-blue: #58a6ff;
+      --accent-green: #3fb950;
+      --accent-red: #f85149;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      padding-bottom: 80px;
+    }
+
+    header {
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h1 { font-size: 1.25rem; color: var(--accent-pink); }
+    .subtitle { font-size: 0.84rem; color: var(--text-secondary); margin-top: 3px; }
+
+    .action-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    button {
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover { border-color: var(--accent-blue); background-color: #282e36; }
+    button.active {
+      background-color: rgba(255, 123, 156, 0.15);
+      border-color: var(--accent-pink);
+      color: var(--accent-pink);
+      font-weight: 600;
+    }
+
+    .btn-accent {
+      background-color: rgba(88, 166, 255, 0.12);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .stats-bar {
+      max-width: 880px;
+      margin: 16px auto 0;
+      padding: 12px 18px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .stats-bar span strong { color: var(--accent-pink); }
+
+    main {
+      max-width: 880px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+
+    .question-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .question-card.hidden { display: none; }
+    .question-card.correct-card { border-color: rgba(63, 185, 80, 0.65); }
+    .question-card.wrong-card { border-color: rgba(248, 81, 73, 0.65); }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+    }
+
+    .q-badge {
+      background-color: rgba(255, 123, 156, 0.14);
+      color: var(--accent-pink);
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .q-slide { color: var(--text-secondary); }
+
+    .q-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.03);
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid #262c34;
+    }
+
+    .blank-box {
+      display: inline-block;
+      min-width: 72px;
+      border-bottom: 2px solid var(--accent-pink);
+      color: var(--accent-pink);
+      font-weight: 700;
+      text-align: center;
+      padding: 0 6px;
+      margin: 0 2px;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 9px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      font-size: 0.94rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background-color: #161d27;
+    }
+
+    .option-btn:disabled { cursor: default; }
+
+    .option-btn.selected-correct {
+      background-color: rgba(63, 185, 80, 0.16);
+      border-color: var(--accent-green);
+      color: #aff5b4;
+    }
+
+    .option-btn.selected-wrong {
+      background-color: rgba(248, 81, 73, 0.16);
+      border-color: var(--accent-red);
+      color: #ffdcd7;
+    }
+
+    .option-btn.reveal-correct {
+      border-color: var(--accent-green);
+      background-color: rgba(63, 185, 80, 0.08);
+    }
+
+    .opt-num { font-weight: 700; color: var(--text-secondary); min-width: 18px; }
+
+    .explanation {
+      margin-top: 14px;
+      padding: 12px 15px;
+      background-color: var(--bg-tertiary);
+      border-left: 3px solid var(--accent-blue);
+      border-radius: 4px;
+      font-size: 0.89rem;
+      color: #c9d1d9;
+      display: none;
+    }
+
+    .explanation.show { display: block; }
+    .explanation strong { color: var(--accent-blue); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>🏛️ 인류 문명과 기술의 역사 (전 슬라이드 97문항)</h1>
+      <p class="subtitle">2p ~ 98p 전 슬라이드 1:1 매칭 · 슬라이드 핵심 키워드 빈칸 추론 (5지선다)</p>
+    </div>
+    <div class="action-group">
+      <button class="btn-accent" onclick="shuffleQuestions()">🔀 문제 섞기</button>
+      <button class="btn-accent" id="btnWrongOnly" onclick="toggleWrongOnly()">❌ 오답만 보기</button>
+      <button onclick="resetQuiz()">🔄 초기화</button>
+    </div>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <span>진행: <strong id="statSolved">0</strong> / <strong>97</strong></span>
+  <span>정답: <strong id="statCorrect" style="color: var(--accent-green);">0</strong> | 오답: <strong id="statWrong" style="color: var(--accent-red);">0</strong></span>
+  <span>정답률: <strong id="statRate">0%</strong></span>
+</div>
+
+<main id="quizContainer">
+
+<div class="question-card" data-answer="0">
+  <div class="q-meta"><span class="q-badge">Q1. 옷과 바느질 발명</span><span class="q-slide">Slide 2</span></div>
+  <div class="q-title">옷과 바느질의 발명은 귀 있는 바늘과 실을 사용해 다양한 의류를 겹쳐 입는 <span class="blank-box">&nbsp;</span> 관리 기술이다.</div>
+  <div class="options-list">
+    <button class="option-btn" onclick="checkAns(this, 0)"><span class="opt-num">1.</span><span>몸 에너지</span></button>
+    <button class="option-btn" onclick="checkAns(this, 1)"><span class="opt-num">2.</span><span>토템 신앙</span></button>
+    <button class="option-btn" onclick="checkAns(this, 2)"><span class="opt-num">3.</span><span>수운 물류</span></button>
+    <button class="option-btn" onclick="checkAns(this, 3)"><span class="opt-num">4.</span><span>화폐 가치</span></button>
+    <button class="option-btn" onclick="checkAns(this, 4)"><span class="opt-num">5.</span><span>문자 기록</span></button>
+  </div>
+  <div class="explanation"><strong>해설:</strong> 정교한 바느질과 의류 겹쳐입기는 체온을 유지해 칼로리 소모를 줄이는 '몸 에너지 관리 기술'입니다.</div>
+</div>
+
+<div class="question-card" data-answer="2">
+  <div class="q-meta"><span class="q-badge">Q2. 고성능 재료, 흑요석</span><span class="q-slide">Slide 3</span></div>
+  <div class="q-title">석기시대 상품인 흑요석은 절삭력이 탁월하고 박편 제작이 용이하지만, <span class="blank-box">&nbsp;</span>이(가) 단점이다.</div>
+  <div class="options-list">
+    <button class="option-btn" onclick="checkAns(this, 0)"><span class="opt-num">1.</span><span>절삭력</span></button>
+    <button class="option-btn" onclick="checkAns(this, 1)"><span class="opt-num">2.</span><span>희소성</span></button>
+    <button class="option-btn" onclick="checkAns(this, 2)"><span class="opt-num">3.</span><span>내구성</span></button>
+    <button class="option-btn" onclick="checkAns(this, 3)"><span class="opt-num">4.</span><span>가공성</span></button>
+    <button class="option-btn" onclick="checkAns(this, 4)"><span class="opt-num">5.</span><span>무게감</span></button>
+  </div>
+  <div class="explanation"><strong>해설:</strong> 흑요석은 유리질 화산암으로 매우 날카롭지만 깨지기 쉬워 '내구성'이 단점입니다.</div>
+</div>
+
+<div class="question-card" data-answer="1">
+  <div class="q-meta"><span class="q-badge">Q3. 영장류의 그루밍</span><span class="q-slide">Slide 4</span></div>
+  <div class="q-title">영장류의 사회적 그루밍은 <span class="blank-box">&nbsp;</span> 제약, 생존 활동 균형, 일대일 접촉의 관계 한계로 집단 확장에 한계가 있다.</div>
+  <div class="options-list">
+    <button class="option-btn" onclick="checkAns(this, 0)"><span class="opt-num">1.</span><span>언어적</span></button>
+    <button class="option-btn" onclick="checkAns(this, 1)"><span class="opt-num">2.</span><span>시간적</span></button>
+    <button class="option-btn" onclick="checkAns(this, 2)"><span class="opt-num">3.</span><span>공간적</span></button>
+    <button class="option-btn" onclick="checkAns(this, 3)"><span class="opt-num">4.</span><span>기술적</span></button>
+    <button class="option-btn" onclick="checkAns(this, 4)"><span class="opt-num">5.</span><span>유전적</span></button>
+  </div>
+  <div class="explanation"><strong>해설:</strong> 한 번에 한 개체씩 털을 골라주어야 하므로 '시간적 제약'이 집단 규모의 상한선을 결정합니다.</div>
+</div>
+
+<div class="question-card" data-answer="3">
+  <div class="q-meta"><span class="q-badge">Q4. 언어와 던바의 수</span><span class="q-slide">Slide 5</span></div>
+  <div class="q-title">영국 인류학자 로빈 던바가 제시한 가설로, 언어로 관리할 수 있는 사회적 관계망 한계인 '던바의 수'는 <span class="blank-box">&nbsp;</span>명이다.</div>
+  <div class="options-list">
+    <button class="option-btn" onclick="checkAns(this, 0)"><span class="opt-num">1.</span><span>15</span></button>
+    <button class="option-btn" onclick="checkAns(this, 1)"><span class="opt-num">2.</span><span>50</span></button>
+    <button class="option-btn" onclick="checkAns(this, 2)"><span class="opt-num">3.</span><span>300</span></button>
+    <button class="option-btn" onclick="checkAns(this, 3)"><span class="opt-num">4.</span><span>150</span></button>
+    <button class="option-btn" onclick="checkAns(this, 4)"><span class="opt-num">5.</span><span>500</span></button>
+  </div>
+  <div class="explanation"><strong>해설:</strong> 던바의 수는 150명(부족)이며, 절친·가족(5), 대가족(15), 씨족(50)의 단계로 구성됩니다.</div>
+</div>
+
+<div class="question-card" data-answer="0">
+  <div class="q-meta"><span class="q-badge">Q5. 언어 &amp; 뒷담화</span><span class="q-slide">Slide 6</span></div>
+  <div class="q-title">캠프파이어 모임의 대화와 뒷담화는 정보 공유와 평판 전파를 통해 <span class="blank-box">&nbsp;</span>와(과) 동조 압력으로 집단 규범을 강화한다.</div>
+  <div class="options-list">
+    <button class="option-btn" onclick="checkAns(this, 0)"><span class="opt-num">1.</span><span>배제</span></button>
+    <button class="option-btn" onclick="checkAns(this, 1)"><span class="opt-num">2.</span><span>포용</span></button>
+    <button class="option-btn" onclick="checkAns(this, 2)"><span class="opt-num">3.</span><span>망각</span></button>
